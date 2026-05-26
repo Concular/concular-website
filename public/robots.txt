@@ -1,0 +1,13 @@
+# *
+User-agent: *
+Allow: /
+
+# *
+User-agent: *
+Disallow: /api/
+
+# Host
+Host: https://concular.de
+
+# Sitemaps
+Sitemap: https://concular.de/sitemap.xml

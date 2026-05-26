@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as CheckboxPrimitive from "@radix-ui/react-checkbox";
+import { sendGAEvent } from "@next/third-parties/google";
 import { demoRequestSchema, type DemoRequestInput, ROLE_OPTIONS, CHALLENGE_OPTIONS } from "@/lib/validations";
 
 export function LeadCaptureForm() {
@@ -36,6 +37,7 @@ export function LeadCaptureForm() {
         setServerError(err.error ?? "Ein Fehler ist aufgetreten. Bitte versuchen Sie es erneut.");
         return;
       }
+      sendGAEvent("event", "generate_lead", { form_name: "demo_request" });
       setSubmitted(true);
     } catch {
       setServerError("Verbindungsfehler. Bitte überprüfen Sie Ihre Internetverbindung.");

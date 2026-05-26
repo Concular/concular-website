@@ -4,7 +4,7 @@ import { RegulationsChecklistForm } from "./RegulationsChecklistForm";
 import { Shield, FileText, CheckCircle } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "EU Taxonomy & Embodied Carbon Checklist | Concular",
+  title: "EU Taxonomy & Embodied Carbon Checklist",
   description:
     "Kostenlose Checkliste: Welche EU-Taxonomie- und Embodied-Carbon-Vorschriften betreffen dein Gebäudeportfolio? Jetzt herunterladen.",
   robots: { index: true, follow: true },

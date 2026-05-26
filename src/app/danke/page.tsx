@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Vielen Dank | Concular",
+  title: "Vielen Dank",
   description: "Wir haben Ihre Anfrage erhalten und melden uns in Kürze.",
 };
 
@@ -15,7 +15,7 @@ export default function DankePage() {
             <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
           </svg>
         </div>
-        <h1 className="text-3xl font-bold text-neutral-900 mb-4">Vielen Dank!</h1>
+        <h1 className="text-3xl font-bold text-neutral-900 mb-4">Vielen Dank — wir melden uns!</h1>
         <p className="text-lg text-neutral-600 mb-2">Wir haben Ihre Anfrage erhalten.</p>
         <p className="text-base text-neutral-500 mb-8">
           Ein Teammitglied wird sich innerhalb eines Werktags bei Ihnen melden.

@@ -3,6 +3,20 @@ import { demoRequestSchema } from "@/lib/validations";
 import { sendDemoRequestNotification } from "@/lib/email";
 
 export async function POST(req: NextRequest) {
+  const origin = req.headers.get("origin");
+  const host = req.headers.get("host");
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
+
+  const allowedOrigin = siteUrl
+    ? new URL(siteUrl).origin
+    : host
+    ? `https://${host}`
+    : null;
+
+  if (origin && allowedOrigin && origin !== allowedOrigin) {
+    return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+  }
+
   let body: unknown;
   try {
     body = await req.json();
@@ -24,7 +38,6 @@ export async function POST(req: NextRequest) {
     await sendDemoRequestNotification(data);
   } catch (err) {
     console.error("[contact] Email send failed:", err);
-    // Don't surface internal errors to client — submission is still recorded
   }
 
   return NextResponse.json({ success: true });

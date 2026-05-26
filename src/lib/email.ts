@@ -33,7 +33,7 @@ export async function sendDemoRequestNotification(
   await resend.emails.send({
     from: FROM_EMAIL,
     to: NOTIFY_EMAIL,
-    subject: `New demo request: ${data.firstName} ${data.lastName} (${data.company})`,
+    subject: `New Concular demo request from ${data.firstName} ${data.lastName} (${data.company})`,
     html: `
       <h2>New Concular Demo Request</h2>
       <table cellpadding="8" style="border-collapse:collapse;font-family:sans-serif;">
@@ -42,10 +42,11 @@ export async function sendDemoRequestNotification(
         <tr><td style="color:#6b7280"><strong>Company</strong></td><td>${data.company}</td></tr>
         <tr><td style="color:#6b7280"><strong>Role</strong></td><td>${getRoleLabel(data.role)}</td></tr>
         <tr><td style="color:#6b7280"><strong>Challenge</strong></td><td>${getChallengeLabel(data.challenge)}</td></tr>
+        ${data.country ? `<tr><td style="color:#6b7280"><strong>Country</strong></td><td>${data.country}</td></tr>` : ""}
         ${data.buildingCount ? `<tr><td style="color:#6b7280"><strong>Buildings</strong></td><td>${data.buildingCount}</td></tr>` : ""}
       </table>
       <p style="color:#6b7280;font-size:12px;margin-top:24px;">
-        Submitted via concular.de/kontakt · DSGVO consent given
+        Submitted via concular.de · DSGVO consent given
       </p>
     `,
   });

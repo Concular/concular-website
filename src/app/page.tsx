@@ -11,7 +11,7 @@ import { LeadCaptureSection } from "@/components/sections/LeadCaptureSection";
 import { SocialProofSection } from "@/components/sections/SocialProofSection";
 
 export const metadata: Metadata = {
-  title: "Concular — Circular Construction OS | Digitale Materialpässe & Kreislaufwirtschaft",
+  title: { absolute: "Concular — Circular Construction OS" },
   description:
     "Concular ist das Betriebssystem für zirkuläres Bauen. Digitale Materialpässe, EPD-Integration, Embodied Carbon Tracking und EU-Taxonomy-Compliance für Gebäudebesitzer, Bauunternehmen und Berater.",
   openGraph: {
@@ -26,9 +26,45 @@ export const metadata: Metadata = {
   },
 };
 
+const organizationJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "Concular",
+  url: "https://concular.de",
+  logo: "https://concular.de/og-image.png",
+  description:
+    "Concular ist das zentrale Betriebssystem für zirkuläres Bauen und Urban Mining.",
+  sameAs: ["https://www.linkedin.com/company/concular"],
+};
+
+const softwareJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: "Concular",
+  applicationCategory: "BusinessApplication",
+  operatingSystem: "Web",
+  description:
+    "Digitale Materialpässe, EPD-Integration, Embodied Carbon Tracking und EU-Taxonomy-Compliance für die Baubranche.",
+  url: "https://concular.de",
+  offers: {
+    "@type": "Offer",
+    price: "0",
+    priceCurrency: "EUR",
+    description: "Demo auf Anfrage",
+  },
+};
+
 export default function HomePage() {
   return (
     <PageLayout>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareJsonLd) }}
+      />
       <HeroSection />
       <ProblemSection />
       <HowItWorksSection />

@@ -39,6 +39,7 @@ export const demoRequestSchema = z.object({
     CHALLENGE_OPTIONS.map((o) => o.value) as [Challenge, ...Challenge[]],
     { error: "Bitte Hauptherausforderung auswählen" }
   ),
+  country: z.string().max(100).optional(),
   buildingCount: z.string().optional(),
   gdprConsent: z.boolean().refine((v) => v === true, {
     message: "Bitte der Datenschutzerklärung zustimmen",

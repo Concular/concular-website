@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
+import { GoogleAnalytics } from "@next/third-parties/google";
 import "./globals.css";
 
 const inter = Inter({
@@ -10,7 +11,10 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Concular – Plattform für zirkuläres Bauen",
+  title: {
+    default: "Concular — Circular Construction OS",
+    template: "%s | Concular — Circular Construction OS",
+  },
   description:
     "Concular ist das zentrale Betriebssystem für zirkuläres Bauen und Urban Mining – für Gebäudebesitzer, Bauunternehmen, Hersteller und Berater.",
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://concular.de"),
@@ -18,6 +22,11 @@ export const metadata: Metadata = {
     type: "website",
     locale: "de_DE",
     siteName: "Concular",
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Concular — Circular Construction OS" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    images: ["/og-image.png"],
   },
 };
 
@@ -28,23 +37,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="de" className={`${inter.variable} h-full antialiased`}>
-      <head>
-        {/* GA4 placeholder – replace MEASUREMENT_ID before production */}
-        {process.env.NEXT_PUBLIC_GA_ID && (
-          <>
-            <script
-              async
-              src={`https://www.googletagmanager.com/gtag/js?id=${process.env.NEXT_PUBLIC_GA_ID}`}
-            />
-            <script
-              dangerouslySetInnerHTML={{
-                __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${process.env.NEXT_PUBLIC_GA_ID}');`,
-              }}
-            />
-          </>
-        )}
-      </head>
       <body className="min-h-full flex flex-col">{children}</body>
+      {process.env.NEXT_PUBLIC_GA_ID && (
+        <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_ID} />
+      )}
     </html>
   );
 }
