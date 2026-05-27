@@ -18,20 +18,17 @@ export const metadata: Metadata = {
     title: "Concular — Every building is a material bank",
     description:
       "Turn any building into a documented material bank — traceable, recoverable, and regulation-ready.",
-    url: "https://concular.de",
     images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Concular — Circular Construction OS" }],
   },
-  alternates: {
-    canonical: "https://concular.de",
-  },
 };
+
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "";
 
 const organizationJsonLd = {
   "@context": "https://schema.org",
   "@type": "Organization",
   name: "Concular",
-  url: "https://concular.de",
-  logo: "https://concular.de/og-image.png",
+  ...(siteUrl && { url: siteUrl, logo: `${siteUrl}/og-image.png` }),
   description:
     "Concular ist das zentrale Betriebssystem für zirkuläres Bauen und Urban Mining.",
   sameAs: ["https://www.linkedin.com/company/concular"],
@@ -45,7 +42,7 @@ const softwareJsonLd = {
   operatingSystem: "Web",
   description:
     "Digitale Materialpässe, EPD-Integration, Embodied Carbon Tracking und EU-Taxonomy-Compliance für die Baubranche.",
-  url: "https://concular.de",
+  ...(siteUrl && { url: siteUrl }),
   offers: {
     "@type": "Offer",
     price: "0",
